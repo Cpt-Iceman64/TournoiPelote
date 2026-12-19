@@ -1,0 +1,1 @@
+(function(){var P=window.Pelote=window.Pelote||{};P.openDialog=function(id){var el=document.getElementById(id);if(el&&el.showModal)el.showModal();};P.closeDialog=function(id){var el=document.getElementById(id);if(el)el.close();};}());

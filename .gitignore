@@ -1,0 +1,6 @@
+# Sauvegarde du tournoi : contient des noms d'élèves, jamais dans le dépôt
+*.json
+tournoi-pelote-sauvegarde*.json
+
+# Harnais de test locaux
+test-*.js

@@ -1,0 +1,1 @@
+(function(){var P=window.Pelote=window.Pelote||{};P.notify=function(message,type){var e=document.getElementById('notice');if(!e){e=document.createElement('div');e.id='notice';e.className='notice';document.body.appendChild(e);}e.textContent=message;e.className='notice '+(type||'');setTimeout(function(){e.remove();},3800);};}());
