@@ -71,7 +71,7 @@
   P.forfeitMatch = function(matchId,loserId,reason){
     var st=P.state(),match=st.matches.find(function(m){return m.id===matchId;});
     if(!match || (loserId!==match.home&&loserId!==match.away)) throw Error('Forfait impossible.');
-    match.scoreHome=loserId===match.home?0:10;match.scoreAway=loserId===match.away?0:10;match.status='forfait';match.forfeitReason=reason||'';match.history=match.history||[];match.history.push({at:new Date().toISOString(),action:'forfait',loserId:loserId,reason:reason||''});P.save('match.forfait');
+    match.scoreHome=loserId===match.home?0:15;match.scoreAway=loserId===match.away?0:15;match.status='forfait';match.forfeitReason=reason||'';match.history=match.history||[];match.history.push({at:new Date().toISOString(),action:'forfait',loserId:loserId,reason:reason||''});P.save('match.forfait');
   };
   P.nextFreeSlot=function(afterDate,excludeId){
     var st=P.state(),occupied=new Set(st.matches.filter(function(m){return m.id!==excludeId&&m.date&&m.time&&m.status!=='à programmer';}).map(function(m){return m.date+'|'+m.time;})),slots=st.calendar.slots||['12:15','12:40','13:05','13:30'],cursor=new Date(afterDate+'T12:00:00');
